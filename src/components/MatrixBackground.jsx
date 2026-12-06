@@ -1,174 +1,160 @@
 import { useEffect, useRef } from 'react'
 
-const TECHS = [
-  { label: 'React',          color: '#61DAFB', fg: '#000' },
-  { label: 'Docker',         color: '#2496ED', fg: '#fff' },
-  { label: 'Node.js',        color: '#339933', fg: '#fff' },
-  { label: 'Python',         color: '#3776AB', fg: '#fff' },
-  { label: 'Linux',          color: '#FCC624', fg: '#000' },
-  { label: 'Nginx',          color: '#009639', fg: '#fff' },
-  { label: 'MongoDB',        color: '#47A248', fg: '#fff' },
-  { label: 'PostgreSQL',     color: '#336791', fg: '#fff' },
-  { label: 'Redis',          color: '#DC382D', fg: '#fff' },
-  { label: 'GitHub',         color: '#e8e8e8', fg: '#000' },
-  { label: 'Vercel',         color: '#e8e8e8', fg: '#000' },
-  { label: 'Dokploy',        color: '#6366f1', fg: '#fff' },
-  { label: 'UptimeRobot',    color: '#3d9be9', fg: '#fff' },
-  { label: 'Grafana',        color: '#F46800', fg: '#fff' },
-  { label: 'n8n',            color: '#EA4B71', fg: '#fff' },
-  { label: 'Shopify',        color: '#96BF48', fg: '#fff' },
-  { label: 'Stripe',         color: '#008CDD', fg: '#fff' },
-  { label: 'Splunk',         color: '#65A637', fg: '#fff' },
-  { label: 'pfSense',        color: '#3A5998', fg: '#fff' },
-  { label: 'Suricata',       color: '#E63946', fg: '#fff' },
-  { label: 'Wireshark',      color: '#1679A7', fg: '#fff' },
-  { label: 'Asterisk',       color: '#F96A00', fg: '#fff' },
-  { label: 'GA4',            color: '#E37400', fg: '#fff' },
-  { label: 'JavaScript',     color: '#F7DF1E', fg: '#000' },
-  { label: 'Bash',           color: '#4EAA25', fg: '#fff' },
-  { label: 'Git',            color: '#F05032', fg: '#fff' },
-  { label: 'Ubuntu',         color: '#E95420', fg: '#fff' },
-  { label: 'VMware',         color: '#607078', fg: '#fff' },
-  { label: 'ELK Stack',      color: '#005571', fg: '#fff' },
-  { label: 'SOC',            color: '#FF6B35', fg: '#fff' },
-  { label: 'PHP',            color: '#777BB4', fg: '#fff' },
-  { label: 'HTML5',          color: '#E34F26', fg: '#fff' },
-  { label: 'CSS3',           color: '#1572B6', fg: '#fff' },
-  { label: 'REST API',       color: '#25a244', fg: '#fff' },
-  { label: 'Active Dir.',    color: '#0078D4', fg: '#fff' },
-  { label: 'Vicibox',        color: '#444', fg: '#fff' },
-  { label: 'Prometheus',     color: '#E6522C', fg: '#fff' },
-  { label: "Let's Encrypt",  color: '#003A70', fg: '#fff' },
-  { label: 'GH Actions',     color: '#2088FF', fg: '#fff' },
-  { label: 'Sysmon',         color: '#0078D4', fg: '#fff' },
-  { label: 'IAM',            color: '#FF9900', fg: '#000' },
-  { label: 'YouSign',        color: '#1AC268', fg: '#fff' },
-  { label: 'Mailjet',        color: '#8A2BE2', fg: '#fff' },
-  { label: 'C',              color: '#A8B9CC', fg: '#000' },
-  { label: 'Java',           color: '#007396', fg: '#fff' },
+/*
+  Fond Matrix — version éditoriale.
+  Colonnes de libellés techniques en JetBrains Mono, monochrome bleu ciel,
+  sur fond transparent. Le canvas reste confiné au Hero et un masque CSS
+  l'efface derrière le titre et le texte pour préserver la lisibilité.
+  Pause hors écran / onglet masqué, image fixe si "réduire les animations".
+*/
+
+const LABELS = [
+  'REACT', 'DOCKER', 'NODE.JS', 'PYTHON', 'LINUX', 'NGINX', 'MONGODB', 'POSTGRESQL',
+  'REDIS', 'GITHUB', 'VERCEL', 'DOKPLOY', 'GRAFANA', 'N8N', 'SHOPIFY', 'STRIPE',
+  'SPLUNK', 'PFSENSE', 'SURICATA', 'WIRESHARK', 'ASTERISK', 'GA4', 'BASH', 'GIT',
+  'UBUNTU', 'VMWARE', 'ELK', 'SOC', 'PHP', 'REST API', 'ACTIVE DIR.', 'PROMETHEUS',
+  "LET'S ENCRYPT", 'GH ACTIONS', 'SYSMON', 'IAM', 'TLS 1.3', 'WAF', 'SIEM', 'VPN',
+  'FIREWALL', 'IDS/IPS', 'MFA', 'BACKUP', 'SSH', 'CRON', 'UPTIME', 'AUDIT',
 ]
 
-const BADGE_W  = 76
-const BADGE_H  = 17
-const BADGE_R  = 5
-const COL_W    = 90
-const FPS      = 22
+const FPS = 18
 const INTERVAL = 1000 / FPS
 
-function rrect(ctx, x, y, w, h, r) {
-  ctx.beginPath()
-  ctx.moveTo(x + r, y)
-  ctx.lineTo(x + w - r, y)
-  ctx.quadraticCurveTo(x + w, y, x + w, y + r)
-  ctx.lineTo(x + w, y + h - r)
-  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h)
-  ctx.lineTo(x + r, y + h)
-  ctx.quadraticCurveTo(x, y + h, x, y + h - r)
-  ctx.lineTo(x, y + r)
-  ctx.quadraticCurveTo(x, y, x + r, y)
-  ctx.closePath()
+function readColors() {
+  const s = getComputedStyle(document.documentElement)
+  const sky = s.getPropertyValue('--sky').trim() || '#5cb8f5'
+  const head = s.getPropertyValue('--text').trim() || '#eef1f4'
+  return { sky, head }
 }
 
-function drawBadge(ctx, tech, cx, y) {
-  const x = cx - BADGE_W / 2
-  ctx.fillStyle = tech.color
-  rrect(ctx, x, y - BADGE_H, BADGE_W, BADGE_H, BADGE_R)
-  ctx.fill()
-  ctx.fillStyle = tech.fg
-  ctx.font = 'bold 8.5px "Inter","Segoe UI",sans-serif'
-  ctx.textAlign = 'center'
-  ctx.textBaseline = 'middle'
-  ctx.fillText(tech.label, cx, y - BADGE_H / 2)
-}
-
-export default function MatrixBackground() {
+export default function MatrixBackground({ className = '' }) {
   const canvasRef = useRef(null)
 
   useEffect(() => {
     const canvas = canvasRef.current
+    const parent = canvas.parentElement
     const ctx = canvas.getContext('2d')
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-    let animId, lastTime = 0
-    let cols, drops, techIdx, speeds
+    let animId = 0, lastTime = 0, running = false, visible = true
+    let w = 0, h = 0, zone = 0, colW = 0, rowH = 0, cols = 0
+    let drops = [], idx = [], speeds = []
+    let colors = readColors()
 
     function init() {
-      canvas.width  = window.innerWidth
-      canvas.height = window.innerHeight
-      cols    = Math.ceil(canvas.width / COL_W)
-      drops   = Array.from({ length: cols }, () => -Math.random() * canvas.height)
-      techIdx = Array.from({ length: cols }, () => Math.floor(Math.random() * TECHS.length))
-      speeds  = Array.from({ length: cols }, () => 0.6 + Math.random() * 1.1)
-      ctx.fillStyle = '#02080f'
-      ctx.fillRect(0, 0, canvas.width, canvas.height)
+      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      const rect = parent.getBoundingClientRect()
+      w = rect.width; h = rect.height
+      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr)
+      canvas.style.width = w + 'px'; canvas.style.height = h + 'px'
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+
+      const mobile = w < 640
+      // --matrix-zone (CSS) limite la hauteur de chute, ex. une bande sur mobile
+      zone = Math.min(h, parseFloat(getComputedStyle(canvas).getPropertyValue('--matrix-zone')) || h)
+      colW = mobile ? 84 : 128
+      rowH = mobile ? 20 : 22
+      cols = Math.ceil(w / colW)
+      drops  = Array.from({ length: cols }, () => Math.random() * zone)
+      idx    = Array.from({ length: cols }, () => Math.floor(Math.random() * LABELS.length))
+      speeds = Array.from({ length: cols }, () => 0.5 + Math.random() * 0.9)
+      ctx.font = `500 ${mobile ? 10 : 11}px "JetBrains Mono", ui-monospace, monospace`
+      ctx.textBaseline = 'top'
+      ctx.clearRect(0, 0, w, h)
     }
 
-    function draw(ts) {
-      animId = requestAnimationFrame(draw)
-      if (ts - lastTime < INTERVAL) return
-      lastTime = ts
-
-      // Gradual dark overlay creates the fading trail
-      ctx.fillStyle = 'rgba(2,8,15,0.14)'
-      ctx.fillRect(0, 0, canvas.width, canvas.height)
+    function step() {
+      // Efface progressivement en gardant le canvas transparent (traînée)
+      ctx.globalCompositeOperation = 'destination-out'
+      ctx.fillStyle = 'rgba(0,0,0,0.16)'
+      ctx.fillRect(0, 0, w, h)
+      ctx.globalCompositeOperation = 'source-over'
 
       for (let i = 0; i < cols; i++) {
-        const cx = i * COL_W + COL_W / 2
-        const y  = drops[i]
+        const x = i * colW + 8
+        const y = Math.floor(drops[i] / rowH) * rowH
+        // libellé précédent repassé en bleu ciel, tête en couleur texte
+        ctx.fillStyle = colors.sky
+        ctx.fillText(LABELS[(idx[i] + LABELS.length - 1) % LABELS.length], x, y - rowH)
+        ctx.fillStyle = colors.head
+        ctx.fillText(LABELS[idx[i]], x, y)
 
-        if (y > 0 && y <= canvas.height + BADGE_H) {
-          drawBadge(ctx, TECHS[techIdx[i]], cx, y)
-        }
+        const before = Math.floor(drops[i] / rowH)
+        drops[i] += speeds[i] * 4
+        if (Math.floor(drops[i] / rowH) !== before) idx[i] = (idx[i] + 1) % LABELS.length
 
-        drops[i] += speeds[i]
-
-        // Rotate to next badge every 24px
-        if (y % 24 < speeds[i]) {
-          techIdx[i] = (techIdx[i] + 1) % TECHS.length
-        }
-
-        // Reset with random delay
-        if (drops[i] > canvas.height + BADGE_H * 6 && Math.random() > 0.9) {
-          drops[i]   = -Math.random() * canvas.height * 0.4
-          techIdx[i] = Math.floor(Math.random() * TECHS.length)
-          speeds[i]  = 0.6 + Math.random() * 1.1
+        if (drops[i] > zone + rowH * (zone < h ? 1 : 4) && Math.random() > (zone < h ? 0.8 : 0.94)) {
+          drops[i] = -Math.random() * zone * 0.3
+          idx[i] = Math.floor(Math.random() * LABELS.length)
+          speeds[i] = 0.5 + Math.random() * 0.9
         }
       }
     }
 
-    init()
-    animId = requestAnimationFrame(draw)
-
-    let resizeTimer
-    let lastWidth = window.innerWidth
-    function onResize() {
-      clearTimeout(resizeTimer)
-      resizeTimer = setTimeout(() => {
-        if (window.innerWidth !== lastWidth) {
-          lastWidth = window.innerWidth
-          init()
+    function staticFrame() {
+      ctx.clearRect(0, 0, w, h)
+      for (let i = 0; i < cols; i++) {
+        const x = i * colW + 8
+        for (let y = (i * 37) % (rowH * 6); y < zone; y += rowH * (3 + (i % 4))) {
+          ctx.fillStyle = colors.sky
+          ctx.fillText(LABELS[(i * 7 + y) % LABELS.length], x, y)
         }
-      }, 250)
+      }
     }
-    window.addEventListener('resize', onResize)
+
+    function draw(ts) {
+      if (!running) return
+      animId = requestAnimationFrame(draw)
+      if (ts - lastTime < INTERVAL) return
+      lastTime = ts
+      step()
+    }
+
+    function start() {
+      if (reduced) { staticFrame(); return }
+      if (running || !visible || document.hidden) return
+      running = true
+      animId = requestAnimationFrame(draw)
+    }
+    function stop() { running = false; cancelAnimationFrame(animId) }
+
+    init()
+    start()
+
+    const io = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting
+      visible ? start() : stop()
+    })
+    io.observe(parent)
+
+    const onVis = () => (document.hidden ? stop() : start())
+    document.addEventListener('visibilitychange', onVis)
+
+    let lastWidth = parent.getBoundingClientRect().width
+    const ro = new ResizeObserver(() => {
+      const nw = parent.getBoundingClientRect().width
+      const nh = parent.getBoundingClientRect().height
+      if (Math.abs(nw - lastWidth) > 1 || Math.abs(nh - h) > 40) {
+        lastWidth = nw
+        init()
+        if (reduced) staticFrame()
+      }
+    })
+    ro.observe(parent)
+
+    const mo = new MutationObserver(() => {
+      colors = readColors()
+      ctx.clearRect(0, 0, w, h)
+      if (reduced) staticFrame()
+    })
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
 
     return () => {
-      cancelAnimationFrame(animId)
-      clearTimeout(resizeTimer)
-      window.removeEventListener('resize', onResize)
+      stop()
+      io.disconnect(); ro.disconnect(); mo.disconnect()
+      document.removeEventListener('visibilitychange', onVis)
     }
   }, [])
 
-  return (
-    <canvas
-      ref={canvasRef}
-      aria-hidden="true"
-      style={{
-        position: 'fixed',
-        inset: 0,
-        zIndex: 0,
-        pointerEvents: 'none',
-        opacity: 0.2,
-      }}
-    />
-  )
+  return <canvas ref={canvasRef} aria-hidden="true" className={`matrix-bg ${className}`} />
 }

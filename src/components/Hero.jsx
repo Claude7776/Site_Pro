@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { BoltIcon } from './icons'
+import MatrixBackground from './MatrixBackground'
 
 function CountUp({ target, suffix = '', duration = 1600 }) {
   const [val, setVal] = useState(0)
@@ -52,6 +53,8 @@ export default function Hero() {
 
   return (
     <section id="hero">
+      <div className="hero-top">
+      <MatrixBackground />
       <div className="container">
         <div className="hero-content">
           <div className="hero-badge">
@@ -74,6 +77,7 @@ export default function Hero() {
             </div>
           </div>
         </div>
+      </div>
       </div>
 
       <div className="hero-band">
