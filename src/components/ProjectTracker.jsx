@@ -6,7 +6,7 @@ const PHASE_ICONS = [SearchIcon, PaletteIcon, BoltIcon, FlaskIcon, RocketIcon, C
 // Mini animation per phase (shown when active, static when done)
 const PHASE_VISUALS = [
   {
-    color: '#38bdf8',
+    color: '#5cb8f5',
     lines: [
       'const brief = await client.intake()',
       'requirements.push(...brief.scope)',
