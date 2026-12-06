@@ -23,7 +23,7 @@ function Screenshot({ src, redact = [] }) {
   )
 }
 
-function TerminalBanner({ lines, color = '#38bdf8' }) {
+function TerminalBanner({ lines, color = '#5cb8f5' }) {
   return (
     <div className="terminal-banner" style={{ '--term-color': color }}>
       <div className="terminal-bar">

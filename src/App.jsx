@@ -23,7 +23,6 @@ import Contact from './components/Contact'
 import Footer from './components/Footer'
 import BackToTop from './components/BackToTop'
 import Chatbot from './components/Chatbot'
-import MatrixBackground from './components/MatrixBackground'
 
 function readLoaded() {
   try {
@@ -74,7 +73,6 @@ export default function App() {
       <Route path="/politique-confidentialite" element={<Confidentialite />} />
       <Route path="/cgv"                       element={<CGV />} />
       <Route path="*" element={<>
-      <MatrixBackground />
       <BackToTop />
       <Navbar />
       <main>

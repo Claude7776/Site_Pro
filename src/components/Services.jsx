@@ -1,5 +1,4 @@
 import { services } from '../data/services'
-import { DataIcon } from './icons'
 
 export default function Services() {
   return (
@@ -16,21 +15,26 @@ export default function Services() {
             durcie et supervisée dès la conception, avec la rigueur d'un cabinet de conseil international.
           </p>
         </div>
-        <div className="services-grid fade-up">
-          {services.map((s) => (
-            <div key={s.id} className={`service-card${s.featured ? ' featured' : ''}`}>
-              {s.featured && <div className="feature-badge">Core</div>}
-              <div className="service-icon"><DataIcon name={s.icon} /></div>
-              <h3>{s.title}</h3>
-              <p>{s.description}</p>
-              <div className="service-tags">
-                {s.tags.map((t) => (
-                  <span className="stag" key={t}>{t}</span>
-                ))}
+        <ol className="services-list fade-up">
+          {services.map((s, i) => (
+            <li key={s.id} className={`service-row${s.featured ? ' featured' : ''}`}>
+              <span className="service-num">{String(i + 1).padStart(2, '0')}</span>
+              <div className="service-main">
+                <h3>
+                  {s.title}
+                  {s.featured && <span className="feature-badge">Core</span>}
+                </h3>
+                <p>{s.description}</p>
+                <div className="service-tags">
+                  {s.tags.map((t) => (
+                    <span className="stag" key={t}>{t}</span>
+                  ))}
+                </div>
               </div>
-            </div>
+              <span className="service-arrow" aria-hidden="true">→</span>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   )

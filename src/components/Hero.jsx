@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ShieldIcon, BoltIcon } from './icons'
+import { BoltIcon } from './icons'
 
 function CountUp({ target, suffix = '', duration = 1600 }) {
   const [val, setVal] = useState(0)
@@ -52,20 +52,17 @@ export default function Hero() {
 
   return (
     <section id="hero">
-      <div className="hero-glow" />
-      <div className="hero-glow2" />
       <div className="container">
-        <div className="hero-grid">
-          <div className="hero-content">
-            <div className="hero-badge">
-              <span className="hero-badge-dot" />
-              Digital Infrastructure & Security · 2026
-            </div>
-            <h1 className="hero-title">
-              Architectes<br />
-              d'<span className="gradient-text">infrastructures sécurisées</span><br />
-              qui tiennent la charge.
-            </h1>
+        <div className="hero-content">
+          <div className="hero-badge">
+            <span className="hero-badge-dot" />
+            Digital Infrastructure & Security · 2026
+          </div>
+          <h1 className="hero-title">
+            Architectes d'infrastructures sécurisées qui{' '}
+            <span className="hero-accent">tiennent la charge.</span>
+          </h1>
+          <div className="hero-row">
             <p className="hero-sub">
               Sky Blue Corporation conçoit, durcit et supervise les systèmes d'information des entreprises
               modernes. Du firewall au CRM sur-mesure, chaque couche — réseau, serveur, application — est
@@ -75,71 +72,74 @@ export default function Hero() {
               <a href="#contact" className="btn-primary">Démarrer un projet →</a>
               <a href="#projects" className="btn-outline">Voir nos réalisations</a>
             </div>
-            <div className="hero-stats">
-              <div className="stat-item">
-                <CountUp target={15} suffix="+" />
-                <span className="stat-label">Projets livrés</span>
-              </div>
-              <div className="stat-item">
-                <CountUp target={100} suffix="%" />
-                <span className="stat-label">Satisfaction client</span>
-              </div>
-              <div className="stat-item">
-                <CountUp target={15} suffix="+" />
-                <span className="stat-label">Systèmes durcis & sécurisés</span>
-              </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="hero-band">
+        <div className="hero-visual">
+        <div className="hero-card scanline">
+          <div className="card-header">
+            <div className="card-dot" style={{ background: '#ef4444' }} />
+            <div className="card-dot" style={{ background: '#f59e0b' }} />
+            <div className="card-dot" style={{ background: '#22c55e' }} />
+            <span style={{ fontSize: '.75rem', color: 'var(--text-dim)', marginLeft: 8 }}>
+              sky-blue-corp ~ secops-monitor
+            </span>
+          </div>
+          <div className="terminal-line">
+            <span className="t-prompt">$</span>
+            <span className="t-cmd">docker-compose up --build -d</span>
+          </div>
+          <div className="terminal-line">
+            <span className="t-out">✔ Network created</span>
+            <span className="t-ok">DONE</span>
+          </div>
+          <div className="terminal-line">
+            <span className="t-out">✔ nginx-proxy started</span>
+            <span className="t-ok">DONE</span>
+          </div>
+          <div className="terminal-line">
+            <span className="t-out">✔ crm-backend :3001</span>
+            <span className="t-ok">DONE</span>
+          </div>
+          <div className="terminal-line">
+            <span className="t-out">✔ SSL/TLS configured</span>
+            <span className="t-ok">DONE</span>
+          </div>
+          <div className="terminal-line">
+            <span className="t-prompt">$</span>
+            <span className="t-cmd">./audit-security.sh --full</span>
+          </div>
+          <div className="terminal-line">
+            <span className="t-out"><BoltIcon style={{ verticalAlign: -2, marginRight: 3 }} /> Firewall rules applied</span>
+            <span className="t-warn">3 alerts resolved</span>
+          </div>
+          <div className="terminal-line" style={{ border: 'none' }}>
+            <span className="t-ok">✔ System secured · Score: A+</span>
+          </div>
+        </div>
+        </div>
+        <div className="hero-stats">
+          <div className="stat-item">
+            <span className="stat-index">/01</span>
+            <div>
+              <CountUp target={15} suffix="+" />
+              <span className="stat-label">Projets livrés</span>
             </div>
           </div>
-
-          <div className="hero-visual">
-            <div className="hero-card scanline">
-              <div className="card-header">
-                <div className="card-dot" style={{ background: '#ef4444' }} />
-                <div className="card-dot" style={{ background: '#f59e0b' }} />
-                <div className="card-dot" style={{ background: '#22c55e' }} />
-                <span style={{ fontSize: '.75rem', color: 'var(--text-dim)', marginLeft: 8 }}>
-                  sky-blue-corp ~ secops-monitor
-                </span>
-              </div>
-              <div className="terminal-line">
-                <span className="t-prompt">$</span>
-                <span className="t-cmd">docker-compose up --build -d</span>
-              </div>
-              <div className="terminal-line">
-                <span className="t-out">✔ Network created</span>
-                <span className="t-ok">DONE</span>
-              </div>
-              <div className="terminal-line">
-                <span className="t-out">✔ nginx-proxy started</span>
-                <span className="t-ok">DONE</span>
-              </div>
-              <div className="terminal-line">
-                <span className="t-out">✔ crm-backend :3001</span>
-                <span className="t-ok">DONE</span>
-              </div>
-              <div className="terminal-line">
-                <span className="t-out">✔ SSL/TLS configured</span>
-                <span className="t-ok">DONE</span>
-              </div>
-              <div className="terminal-line">
-                <span className="t-prompt">$</span>
-                <span className="t-cmd">./audit-security.sh --full</span>
-              </div>
-              <div className="terminal-line">
-                <span className="t-out"><BoltIcon style={{ verticalAlign: -2, marginRight: 3 }} /> Firewall rules applied</span>
-                <span className="t-warn">3 alerts resolved</span>
-              </div>
-              <div className="terminal-line" style={{ border: 'none' }}>
-                <span className="t-ok">✔ System secured · Score: A+</span>
-              </div>
+          <div className="stat-item">
+            <span className="stat-index">/02</span>
+            <div>
+              <CountUp target={100} suffix="%" />
+              <span className="stat-label">Satisfaction client</span>
             </div>
-            <div className="floating-badge fb-top">
-              <span style={{ color: 'var(--sky)' }}><ShieldIcon /></span>
-              <span style={{ color: 'var(--sky)' }}>Système sécurisé</span>
-            </div>
-            <div className="floating-badge fb-bottom">
-              <span style={{ color: '#a3e635' }}><BoltIcon /></span>
-              <span style={{ color: '#a3e635' }}>Déployé en production</span>
+          </div>
+          <div className="stat-item">
+            <span className="stat-index">/03</span>
+            <div>
+              <CountUp target={15} suffix="+" />
+              <span className="stat-label">Systèmes durcis & sécurisés</span>
             </div>
           </div>
         </div>
